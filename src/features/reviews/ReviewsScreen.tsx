@@ -377,7 +377,7 @@ function MonthHeat({ month, heat }: { month: string; heat: Record<string, number
             <motion.span
               key={d}
               className={cls}
-              style={v != null && v > 0 ? { background: `rgba(5,147,198,${0.16 + v * 0.84})` } : undefined}
+              style={v != null && v > 0 ? { background: `rgba(100,210,255,${0.16 + v * 0.84})` } : undefined}
               initial={{ opacity: 0, scale: 0.7 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ type: 'spring', bounce: 0, duration: 0.4, delay: Math.min(0.5, i * 0.012) }}
@@ -391,7 +391,7 @@ function MonthHeat({ month, heat }: { month: string; heat: Record<string, number
       <div className="rv-legend" aria-hidden="true">
         {t('mniej', 'less')}
         {[0.2, 0.45, 0.7, 1].map((v) => (
-          <span key={v} style={{ background: `rgba(5,147,198,${0.16 + v * 0.84})` }} />
+          <span key={v} style={{ background: `rgba(100,210,255,${0.16 + v * 0.84})` }} />
         ))}
         {t('więcej', 'more')}
       </div>

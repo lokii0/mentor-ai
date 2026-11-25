@@ -9,7 +9,7 @@ import { Orb } from '../ui/Orb'
 import { springFast } from '../ui/motion'
 import { Toaster } from '../ui/Toast'
 import { lockNow } from './lock'
-import { DOCK, navDir, navigate, restoreScroll, route, ROUTE_META, ROUTES, sidebarOpen, sosOpen, type Route } from './nav'
+import { DOCK_LEFT, DOCK_RIGHT, navDir, navigate, restoreScroll, route, ROUTE_META, ROUTES, sidebarOpen, sosOpen, type Route } from './nav'
 import { useMentorMood } from './mood'
 import './shell.css'
 
@@ -80,11 +80,7 @@ function TopBar({ r }: { r: Route }) {
   return (
     <header className="topbar">
       <motion.div className="topbar__mat" initial={false} animate={{ opacity: scrolled ? 1 : 0 }} transition={{ duration: 0.2 }} />
-      <div className="topbar__left">
-        <button className="icon-btn topbar__menu" aria-label={t('Menu', 'Menu')} onClick={() => { haptic('tap'); sidebarOpen.set(true) }}>
-          <Icon name="menu" />
-        </button>
-      </div>
+      <div className="topbar__left" />
       <motion.div className="topbar__title" initial={false} animate={{ opacity: scrolled ? 1 : 0, y: scrolled ? 0 : 6 }} transition={springFast}>
         {t(meta.pl, meta.en)}
       </motion.div>
@@ -95,29 +91,40 @@ function TopBar({ r }: { r: Route }) {
   )
 }
 
+/** Dolny pasek: Dziś, Plan, [Mentor], Nawyki, Więcej. Jedyny element ze szkłem obok nagłówka i arkuszy. */
 function Dock({ r, mood }: { r: Route; mood: 'neutral' | 'alert' }) {
   const t = useT()
+  const more = sidebarOpen.use()
+  const tab = (d: Route) => {
+    const m = ROUTE_META[d]
+    const active = d === r
+    return (
+      <button key={d} className="dock__item" aria-current={active ? 'page' : undefined} onPointerDown={() => haptic('select')} onClick={() => navigate(d)}>
+        <motion.span className="dock__icon" initial={false} animate={{ scale: active ? [1, 1.14, 1] : 1 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
+          <Icon name={m.icon} size={24} stroke={active ? 2 : 1.8} />
+        </motion.span>
+        <span className="dock__label">{t(m.pl, m.en)}</span>
+      </button>
+    )
+  }
   return (
-    <nav className="dock glass glass--dark" aria-label={t('Nawigacja', 'Navigation')}>
-      {DOCK.map((d) => {
-        const m = ROUTE_META[d]
-        const active = d === r
-        return (
-          <button
-            key={d}
-            className="dock__item"
-            aria-current={active ? 'page' : undefined}
-            onPointerDown={() => haptic('select')}
-            onClick={() => navigate(d)}
-          >
-            {active && <motion.span layoutId="dock-pill" className="dock__pill" transition={springFast} />}
-            <span className="dock__icon">
-              {d === 'mentor' ? <Orb size={20} mood={mood} /> : <Icon name={m.icon} size={22} />}
-            </span>
-            <span className="dock__label">{t(m.pl, m.en)}</span>
-          </button>
-        )
-      })}
+    <nav className="dock glass--dark" aria-label={t('Nawigacja', 'Navigation')}>
+      {DOCK_LEFT.map(tab)}
+      <button
+        className="dock__mentor"
+        aria-current={r === 'mentor' ? 'page' : undefined}
+        aria-label={mood === 'alert' ? t('Mentor: ma do Ciebie sprawę', 'Mentor: wants a word') : 'Mentor'}
+        onPointerDown={() => haptic('select')}
+        onClick={() => navigate('mentor')}
+      >
+        <Icon name="mic" size={28} stroke={2} />
+        {mood === 'alert' && <span className="dock__badge" />}
+      </button>
+      {DOCK_RIGHT.map(tab)}
+      <button className="dock__item" aria-expanded={more} onPointerDown={() => haptic('select')} onClick={() => sidebarOpen.set(true)}>
+        <span className="dock__icon"><Icon name="menu" size={24} stroke={1.8} /></span>
+        <span className="dock__label">{t('Więcej', 'More')}</span>
+      </button>
     </nav>
   )
 }
@@ -181,7 +188,7 @@ function SidebarDrawer({ r }: { r: Route }) {
         <>
           <motion.div className="scrim" style={{ zIndex: 89 }} onClick={() => sidebarOpen.set(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
           <motion.aside
-            className="sidebar glass glass--strong glass--float"
+            className="sidebar glass glass--float"
             initial={{ x: '-110%' }}
             animate={{ x: 0 }}
             exit={{ x: '-110%' }}
@@ -215,7 +222,7 @@ export function Shell() {
     <div className="shell shell--wide">
       <Aurora scene={scene} />
       <TopBar r={r} />
-      <aside className="sidebar sidebar--fixed glass glass--strong">
+      <aside className="sidebar sidebar--fixed glass">
         <SidebarContent r={r} />
       </aside>
       <SidebarDrawer r={r} />

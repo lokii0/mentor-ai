@@ -256,7 +256,7 @@ export const db = {
   async exportAll(): Promise<Record<string, unknown[]>> {
     const tables: TableName[] = [
       'profile_facts', 'habits', 'habit_logs', 'streaks', 'relapses', 'triggers_log', 'daily_interviews',
-      'priorities', 'calendar_blocks', 'goals', 'goal_steps', 'notes', 'ideas', 'categories', 'incomes',
+      'priorities', 'scorecard_days', 'calendar_blocks', 'goals', 'goal_steps', 'notes', 'ideas', 'categories', 'incomes',
       'expenses', 'budgets', 'measurements', 'leads_log', 'chat_messages', 'oaths', 'weekly_reviews',
       'monthly_reviews', 'settings',
     ]

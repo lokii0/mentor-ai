@@ -51,7 +51,7 @@ export function Bars({ data, height = 140, target, format = (v) => String(Math.r
 }
 
 /** Calendar heatmap. `values` maps 'YYYY-MM-DD' → 0..1. Columns are weeks (Mon→Sun rows). */
-export function Heatmap({ days, values, color = '5,147,198', cell = 14, gap = 4, labelFor }: { days: string[]; values: Record<string, number>; color?: string; cell?: number; gap?: number; labelFor?: (day: string, v: number) => string }) {
+export function Heatmap({ days, values, color = '100,210,255', cell = 14, gap = 4, labelFor }: { days: string[]; values: Record<string, number>; color?: string; cell?: number; gap?: number; labelFor?: (day: string, v: number) => string }) {
   if (!days.length) return null
   const first = new Date(days[0] + 'T00:00:00')
   const offset = (first.getDay() + 6) % 7
@@ -73,7 +73,7 @@ export function Heatmap({ days, values, color = '5,147,198', cell = 14, gap = 4,
             width={cell}
             height={cell}
             rx={cell * 0.3}
-            fill={v > 0 ? `rgba(${color},${0.18 + v * 0.82})` : 'rgba(2,7,10,.06)'}
+            fill={v > 0 ? `rgba(${color},${0.18 + v * 0.82})` : 'rgba(235,235,245,.1)'}
             initial={{ opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1 }}
             style={{ transformOrigin: `${x + cell / 2}px ${y + cell / 2}px` }}
