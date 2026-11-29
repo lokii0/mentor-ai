@@ -77,7 +77,7 @@ function MonthCard({ habits, logs, measurements }: { habits: Habit[]; logs: Habi
         <div className="hb-legend">
           <span>0%</span>
           {[0.15, 0.4, 0.7, 1].map((v) => (
-            <i key={v} style={{ background: `rgba(5,147,198,${0.18 + v * 0.82})` }} />
+            <i key={v} style={{ background: `rgba(100,210,255,${0.18 + v * 0.82})` }} />
           ))}
           <span>100%</span>
         </div>

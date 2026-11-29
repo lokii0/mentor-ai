@@ -81,16 +81,16 @@
   border-radius: 16px;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: inset 0 1px 0 var(--edge-light), inset 0 0 0 1px var(--hair);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--hair);
   font-family: var(--font-round);
   font-size: 26px;
   font-weight: 500;
   color: var(--ink);
-  transition: transform 120ms var(--ease-press), background-color 90ms var(--ease-out);
+  transition: transform var(--d-spring) var(--ease-spring), background-color 90ms var(--ease-out);
 }
-.fin-key:active { transform: scale(0.95); background: #fff; transition-duration: 0ms; }
-.fin-key--fn { background: rgba(255, 255, 255, 0.36); color: var(--ink-2); }
+.fin-key:active { transform: scale(0.95); background: var(--surface-3); transition-duration: 0ms; }
+.fin-key--fn { background: var(--surface-2); color: var(--ink-2); }
 .fin-key svg { width: 24px; height: 24px; }
 
 /* Icon picker */
@@ -101,17 +101,17 @@
   display: grid;
   place-items: center;
   color: var(--ink-2);
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--surface-2);
   box-shadow: inset 0 0 0 1px var(--hair);
-  transition: background-color var(--d-1), color var(--d-1), transform 120ms var(--ease-press);
+  transition: background-color var(--d-1), color var(--d-1), transform var(--d-spring) var(--ease-spring);
 }
 .fin-icon-opt:active { transform: scale(0.94); }
-.fin-icon-opt[aria-pressed="true"] { background: var(--midnight); color: var(--on-dark); box-shadow: none; }
+.fin-icon-opt[aria-pressed="true"] { background: var(--inverse); color: var(--on-inverse); box-shadow: none; }
 
 .fin-form { display: flex; flex-direction: column; gap: 16px; }
 .fin-danger-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; }
 
 @media (hover: hover) and (pointer: fine) {
-  .fin-key:hover { background: rgba(255, 255, 255, 0.9); }
-  .fin-icon-opt:hover:not([aria-pressed="true"]) { background: rgba(255, 255, 255, 0.85); }
+  .fin-key:hover { background: var(--surface-3); }
+  .fin-icon-opt:hover:not([aria-pressed="true"]) { background: var(--surface-3); }
 }

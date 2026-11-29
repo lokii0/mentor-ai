@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 
 const P: Record<string, ReactNode> = {
   // navigation
+  mic: (<><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>),
   mentor: (<><path d="M4 11.5a8 7.5 0 1 1 3.9 6.4L4 19.5l1.1-3.7A7.3 7.3 0 0 1 4 11.5Z" /><circle cx="12" cy="11.5" r="2.4" /></>),
   today: (<><path d="M3 18.5h18" /><path d="M6.5 18.5a5.5 5.5 0 0 1 11 0" /><path d="M12 5.5v2.5M5.3 9.2l1.7 1.7M18.7 9.2 17 10.9M3.5 14.5h1.5M19 14.5h1.5" /></>),
   habits: (<><circle cx="12" cy="12" r="8.5" /><path d="m8.4 12.3 2.5 2.5 4.8-5.2" /></>),

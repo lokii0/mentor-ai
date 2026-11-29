@@ -95,7 +95,7 @@ export default function PlanScreen() {
 
       <Card className="pad-s">
         <div style={{ padding: '8px 4px 0' }}>
-          <SectionHead title={t('3 priorytety', '3 priorities')} aside={filled.length ? `${doneCount}/${filled.length}` : undefined} />
+          <SectionHead title={t('Wielka Trójka', 'Big Three')} aside={filled.length ? `${doneCount}/${filled.length}` : undefined} />
         </div>
         <PrioritiesEditor date={day} />
       </Card>

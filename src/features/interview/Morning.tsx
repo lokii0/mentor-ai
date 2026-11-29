@@ -272,7 +272,7 @@ export default function Morning() {
           <motion.div key="chat" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', bounce: 0, duration: 0.5 }}>
             <ChatThread messages={thread} thinking={thinking} />
             <section className="glass iv-finish">
-              <h2 className="iv-sec__title">{t('3 priorytety na dziś', '3 priorities for today')}</h2>
+              <h2 className="iv-sec__title">{t('Wielka Trójka na dziś', 'Big Three for today')}</h2>
               <PrioritiesEditor date={today} />
               <button className="btn btn--ink btn--lg btn--block" disabled={todayPrios.length < 3} onClick={finish}>
                 {todayPrios.length < 3 ? t(`Brakuje ${3 - todayPrios.length} z 3`, `${3 - todayPrios.length} of 3 missing`) : t('Zaczynam dzień', 'Start the day')}

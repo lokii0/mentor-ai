@@ -29,29 +29,29 @@ export function Vessel({ progress, liters }: { progress: number; liters: number 
           <path d={VESSEL} />
         </clipPath>
       </defs>
-      <path d={VESSEL} fill="rgba(255,255,255,.55)" />
+      <path d={VESSEL} fill="rgba(255,255,255,.07)" />
       <g clipPath={`url(#v${id})`}>
         <motion.g initial={{ y: BOTTOM }} animate={{ y: p > 0 ? level : BOTTOM + 6 }} transition={{ type: 'spring', bounce: 0, duration: 1.1 }}>
           <motion.path
             d={WAVE}
-            fill="rgba(5,147,198,.35)"
+            fill="rgba(100,210,255,.35)"
             animate={{ x: [0, 60] }}
             transition={{ duration: 5.5, ease: 'linear', repeat: Infinity }}
           />
           <g transform="translate(0 3)">
-            <motion.path d={WAVE} fill="rgba(5,147,198,.78)" animate={{ x: [0, -60] }} transition={{ duration: 3.6, ease: 'linear', repeat: Infinity }} />
+            <motion.path d={WAVE} fill="rgba(100,210,255,.85)" animate={{ x: [0, -60] }} transition={{ duration: 3.6, ease: 'linear', repeat: Infinity }} />
           </g>
         </motion.g>
         {/* refraction highlight */}
-        <path d="M26 18 L33 176" stroke="rgba(255,255,255,.75)" strokeWidth="5" strokeLinecap="round" />
+        <path d="M26 18 L33 176" stroke="rgba(255,255,255,.22)" strokeWidth="5" strokeLinecap="round" />
       </g>
       {Array.from({ length: ticks - 1 }, (_, i) => {
         const y = BOTTOM - ((i + 1) / ticks) * (BOTTOM - TOP)
         const edge = 104 - ((y - 8) / 172) * 8.5 // right wall tapers toward the base
-        return <line key={i} x1={edge - 11} x2={edge - 3} y1={y} y2={y} stroke="var(--deep)" strokeOpacity=".22" strokeWidth="1.5" strokeLinecap="round" />
+        return <line key={i} x1={edge - 11} x2={edge - 3} y1={y} y2={y} stroke="#fff" strokeOpacity=".28" strokeWidth="1.5" strokeLinecap="round" />
       })}
-      <path d={VESSEL} fill="none" stroke="rgba(9,49,141,.2)" strokeWidth="1.5" />
-      <path d="M16 8 H104" stroke="rgba(255,255,255,.95)" strokeWidth="2" strokeLinecap="round" />
+      <path d={VESSEL} fill="none" stroke="rgba(255,255,255,.3)" strokeWidth="1.5" />
+      <path d="M16 8 H104" stroke="rgba(255,255,255,.6)" strokeWidth="2" strokeLinecap="round" />
     </svg>
   )
 }

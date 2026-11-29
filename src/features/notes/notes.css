@@ -77,8 +77,8 @@
   display: grid;
   place-items: center;
   box-shadow: inset 0 0 0 1.6px var(--ink-4);
-  color: #fff;
-  transition: background-color var(--d-2) var(--ease-out), box-shadow var(--d-2), transform 120ms var(--ease-press);
+  color: var(--on-accent);
+  transition: background-color var(--d-2) var(--ease-out), box-shadow var(--d-2), transform var(--d-spring) var(--ease-spring);
 }
 .nt-step__check:active { transform: scale(0.88); }
 .nt-step__check svg { width: 16px; height: 16px; }
@@ -107,7 +107,7 @@
   border-radius: var(--r-m);
   background: var(--glass-dark-strong);
   color: var(--on-dark);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: none;
 }
 .nt-verdict p { font-size: var(--t-sub); line-height: 1.45; white-space: pre-wrap; }
 .nt-busy { display: inline-flex; align-items: center; gap: 10px; font-size: var(--t-foot); color: var(--ink-2); }

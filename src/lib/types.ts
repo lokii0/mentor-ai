@@ -92,6 +92,14 @@ export interface DailyInterview extends Base {
   completed: boolean
 }
 
+export type ScoreKey = 'word' | 'duties' | 'work' | 'move' | 'phone' | 'people' | 'tomorrow'
+
+/** Karta dnia (PRD v2 5.3): jeden wiersz na dzień, 7 punktów. */
+export interface ScorecardDay extends Base {
+  date: string
+  checks: Partial<Record<ScoreKey, boolean>>
+}
+
 export interface Priority extends Base {
   date: string
   text: string
@@ -276,6 +284,7 @@ export interface Tables {
   triggers_log: TriggerLog
   daily_interviews: DailyInterview
   priorities: Priority
+  scorecard_days: ScorecardDay
   calendar_blocks: CalendarBlock
   goals: Goal
   goal_steps: GoalStep

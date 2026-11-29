@@ -2,8 +2,8 @@ import { atom } from '../lib/store'
 import type { IconName } from '../ui/Icon'
 import type { Scene } from '../ui/Aurora'
 
-// PRD 5: Mentor → Dziś → Nawyki → Finanse → Plan → Notatki i cele → Podsumowania → Ustawienia
-export const ROUTES = ['mentor', 'today', 'habits', 'finance', 'plan', 'notes', 'reviews', 'settings'] as const
+// PRD v2 1.3: start na Dziś; Mentor pod centralnym przyciskiem paska.
+export const ROUTES = ['today', 'plan', 'mentor', 'habits', 'finance', 'notes', 'reviews', 'settings'] as const
 export type Route = (typeof ROUTES)[number]
 
 export const ROUTE_META: Record<Route, { pl: string; en: string; icon: IconName; scene: Scene }> = {
@@ -17,12 +17,13 @@ export const ROUTE_META: Record<Route, { pl: string; en: string; icon: IconName;
   settings: { pl: 'Ustawienia', en: 'Settings', icon: 'settings', scene: 'settings' },
 }
 
-/** Destinations in the phone dock; the rest live in the sidebar sheet. */
-export const DOCK: Route[] = ['mentor', 'today', 'habits', 'finance', 'plan']
+/** Zakładki po bokach centralnego przycisku Mentora; reszta sekcji jest w panelu „Więcej”. */
+export const DOCK_LEFT: Route[] = ['today', 'plan']
+export const DOCK_RIGHT: Route[] = ['habits']
 
 function parse(): Route {
   const h = location.hash.replace(/^#\/?/, '').split('?')[0]
-  return (ROUTES as readonly string[]).includes(h) ? (h as Route) : 'mentor'
+  return (ROUTES as readonly string[]).includes(h) ? (h as Route) : 'today'
 }
 
 export const route = atom<Route>(parse())

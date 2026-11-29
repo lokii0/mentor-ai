@@ -29,7 +29,7 @@ export function Toaster() {
             key={t.id}
             layout
             className={`toast glass glass--dark`}
-            style={t.tone === 'pink' ? { background: 'rgba(216,57,149,.92)' } : undefined}
+            style={t.tone === 'pink' ? { background: '#4d1423', color: '#ffd0da' } : undefined}
             initial={{ opacity: 0, y: -16, scale: 0.94, filter: 'blur(6px)' }}
             animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: -10, scale: 0.96, filter: 'blur(4px)' }}

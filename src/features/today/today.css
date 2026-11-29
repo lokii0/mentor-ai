@@ -1,10 +1,48 @@
-.td-mentor { display: flex; gap: 14px; align-items: flex-start; padding: 18px; text-align: left; width: 100%; }
-.td-mentor__text { font-size: var(--t-sub); line-height: 1.42; color: var(--on-dark); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-wrap: pretty; }
-.td-mentor__meta { font-size: var(--t-caption); color: var(--on-dark-3); margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+.td-mentor { display: flex; flex-direction: column; gap: 6px; padding: 0 4px; text-align: left; width: 100%; }
+.td-mentor__text { font-size: var(--t-body); line-height: 1.4; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-wrap: pretty; }
+.td-mentor__who { color: var(--ink-2); }
+.td-mentor__meta { font-size: var(--t-foot); color: var(--ink-3); display: flex; align-items: center; gap: 6px; }
 .td-mentor__meta svg { width: 14px; height: 14px; }
 
+/* Pierścień dnia + paski filarów (układ jak dzienny bilans i makro) */
+.td-score { display: flex; align-items: center; gap: 18px; padding: 18px; }
+.td-score__num { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.td-score__num .t-num { font-size: 38px; font-weight: 700; letter-spacing: -0.03em; }
+.td-score__num small { margin-top: 3px; font-size: var(--t-foot); color: var(--ink-2); }
+.td-pillars { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.td-pillars__head { font-size: var(--t-foot); color: var(--ink-2); }
+.td-pillar { display: flex; align-items: center; gap: 10px; }
+.td-pillar__name { flex: none; width: 88px; font-size: var(--t-foot); }
+.td-pillar__track { flex: 1 1 auto; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.td-pillar__fill { display: block; height: 100%; border-radius: inherit; transform-origin: left center; }
+@media (max-width: 359px) {
+  .td-score { flex-direction: column; align-items: stretch; }
+  .td-score > :first-child { align-self: center; }
+}
+
+.td-prios { padding: 4px 12px 4px 6px; }
+
+/* Karta dnia: 7 punktów */
+.td-checks { display: flex; flex-direction: column; overflow: hidden; }
+.td-check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  text-align: left;
+  transition: transform var(--d-spring) var(--ease-spring), background-color var(--d-1);
+}
+.td-check:active { transform: scale(0.98); background: rgba(255, 255, 255, 0.05); transition-duration: 80ms; transition-timing-function: var(--ease-press); }
+.td-check + .td-check::before { content: ""; position: absolute; top: 0; left: 52px; right: 0; height: 1px; background: var(--hair); }
+.td-check__box { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid; display: grid; place-items: center; }
+.td-check__label { font-size: var(--t-body); transition: color var(--d-2); }
+.td-check__label--on { color: var(--ink-3); }
+
 .td-oath { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
-.td-oath--due { box-shadow: inset 0 1px 0 var(--edge-light), inset 0 0 0 1.5px var(--pink), 0 16px 40px -20px rgba(216, 57, 149, 0.7); }
+.td-oath--due { box-shadow: inset 0 0 0 1.5px var(--pink); }
 .td-oath__label { font-size: var(--t-foot); font-weight: 650; color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px; }
 .td-oath__left { font-family: var(--font-round); font-variant-numeric: tabular-nums; color: var(--deep); }
 .td-oath--due .td-oath__left { color: var(--pink-ink); }
@@ -25,11 +63,11 @@
   gap: 8px;
   padding: 12px 6px 10px;
   border-radius: var(--r-m);
-  background: rgba(255, 255, 255, 0.5);
-  transition: transform 120ms var(--ease-press), background-color var(--d-1);
+  background: var(--surface-1);
+  transition: transform var(--d-spring) var(--ease-spring), background-color var(--d-1);
   text-align: center;
 }
-.td-habit:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.8); }
+.td-habit:active { transform: scale(0.95); background: var(--surface-2); transition-duration: 80ms; transition-timing-function: var(--ease-press); }
 .td-habit__name { font-size: 12.5px; font-weight: 600; line-height: 1.2; color: var(--ink-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .td-habit__val { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; margin-top: -4px; }
 .td-habit--done .td-habit__name { color: var(--ink); }

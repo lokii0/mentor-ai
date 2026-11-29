@@ -45,11 +45,11 @@
   font-size: 13px;
   font-weight: 600;
   color: var(--ink-2);
-  background: rgba(2, 7, 10, 0.06);
+  background: var(--ink-5);
 }
 .rv-cell--future { background: transparent; color: var(--ink-4); box-shadow: inset 0 0 0 1px var(--hair); }
-.rv-cell--strong { color: #fff; }
-.rv-cell--today { box-shadow: inset 0 0 0 1.5px var(--midnight); }
+.rv-cell--strong { color: var(--on-accent); }
+.rv-cell--today { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .rv-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 12px; font-size: var(--t-caption); color: var(--ink-3); }
 .rv-legend span { width: 12px; height: 12px; border-radius: 4px; }
 

@@ -14,11 +14,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(60% 40% at 50% 26%, rgba(9, 49, 141, 0.75) 0%, transparent 100%),
-    radial-gradient(50% 35% at 85% 90%, rgba(216, 57, 149, 0.22) 0%, transparent 100%),
-    radial-gradient(55% 40% at 10% 75%, rgba(5, 147, 198, 0.28) 0%, transparent 100%),
-    var(--midnight);
+  background: var(--ground);
 }
 .lock__top { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
 .lock__word { font-size: 28px; font-weight: 700; letter-spacing: -0.035em; }
@@ -60,7 +56,7 @@
 .lock__sub { font-size: var(--t-sub); color: var(--on-dark-2); text-wrap: balance; }
 .lock .seg { background: rgba(255, 255, 255, 0.1); }
 .lock .seg__btn { color: var(--on-dark-2); }
-.lock .seg__btn[aria-selected="true"] { color: var(--midnight); }
+.lock .seg__btn[aria-selected="true"] { color: var(--ink); }
 @media (max-height: 700px) {
   .keypad { gap: 12px 22px; grid-template-columns: repeat(3, 68px); }
   .key { width: 68px; height: 68px; font-size: 28px; }

@@ -59,7 +59,7 @@ function Breathing() {
     <section className="glass sos-breath" aria-label={t('Ćwiczenie oddechowe', 'Breathing exercise')}>
       <div className="sos-breath__stage">
         <div className="sos-breath__ring">
-          <Ring value={count / BREATHS} size={200} stroke={3} color="var(--sky)" track="rgba(9,49,141,.08)" />
+          <Ring value={count / BREATHS} size={200} stroke={3} color="var(--sky)" track="var(--surface-2)" />
         </div>
         <motion.div
           animate={{ scale: running ? (phase === 'in' ? 1.3 : 0.9) : 1 }}

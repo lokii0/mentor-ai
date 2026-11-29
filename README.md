@@ -36,6 +36,7 @@ Otwórz http://localhost:5180. Bez pliku `.env.local` apka działa w **trybie lo
    Funkcje czytają nowe klucze (`SUPABASE_PUBLISHABLE_KEYS`, `SUPABASE_SECRET_KEYS`), a stare `anon` / `service_role` są zapasem.
 
    **Windows:** w PowerShellu pisz `npx.cmd` zamiast `npx` (blokada skryptów `.ps1`). `functions deploy` uruchamiaj w **Git Bash** — z PowerShella CLI 3.0 wysyła ścieżki z `\` i serwer odpowiada „Entrypoint path does not exist”.
+   **Karta dnia (v2):** uruchom też `supabase/migrations/0003_scorecard.sql` — bez tej tabeli ekran Dziś działa, ale punkty Karty dnia nie zapisują się w chmurze.
 6. **Cron co godzinę** — w `supabase/migrations/0002_cron.sql` podmień `<PROJECT_REF>` i `<CRON_SECRET>`, potem uruchom w SQL Editor. Funkcja sama pilnuje ciszy 23:00–6:00, limitu 1 push / 2 h i wycisza się, gdy nie otwierasz apki (2 h → 4 h → 8 h).
 7. **Frontend** — skopiuj `.env.example` do `.env.local` i uzupełnij `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (klucz publishable `sb_publishable_…` albo stary anon, Project Settings → API Keys) oraz `VITE_VAPID_PUBLIC_KEY`. Po restarcie `npm run dev` apka poprosi o logowanie.
 
@@ -68,7 +69,7 @@ Repo publiczne = kod widoczny, dane nie (są w Supabase za RLS). Prywatne repo +
 ```
 src/
   app/        shell: nawigacja (dock + sidebar), blokada, nastrój mentora
-  ui/         design system: szkło, Orb, Aurora, Sheet, wykresy, ikony, presety animacji
+  ui/         design system (kierunek A: ciemny, płaskie karty, szkło tylko na pasku i arkuszach), Orb, Sheet, wykresy, ikony, presety animacji
   lib/        dane (db.ts: localStorage ↔ Supabase), typy, daty, statystyki, PIN/Face ID, push, mentor
   features/   mentor · today · interview · habits · sos · finance · notes · plan · reviews · settings · lock
 supabase/

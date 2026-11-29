@@ -1,4 +1,5 @@
-// Exactly three priorities per day (PRD 6.6). No wrapper card — embedded in Plan, Today and the morning interview.
+// Wielka Trójka (PRD v2 5.4): dokładnie trzy priorytety dziennie, po jednym na typ —
+// Obowiązek / Przyszłość / Ja. Bez własnej karty: osadzone w Planie, na Dziś i w porannym wywiadzie.
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { db, useRows } from '../../lib/db'
@@ -43,6 +44,13 @@ export function PrioritiesEditor({ date }: { date: string }) {
   )
 }
 
+/** Slot 0 → Obowiązek, 1 → Przyszłość, 2 → Ja. */
+const KINDS = [
+  { pl: 'Obowiązek', en: 'Responsibility', color: 'var(--streak)' },
+  { pl: 'Przyszłość', en: 'Future', color: 'var(--sky)' },
+  { pl: 'Ja', en: 'Me', color: 'var(--done)' },
+]
+
 function CheckMark({ on }: { on: boolean }) {
   return (
     <motion.svg
@@ -60,13 +68,13 @@ function CheckMark({ on }: { on: boolean }) {
         r="12"
         strokeWidth="1.7"
         initial={false}
-        animate={{ fill: on ? 'rgba(5,147,198,1)' : 'rgba(5,147,198,0)', stroke: on ? 'rgba(5,147,198,1)' : 'rgba(2,7,10,0.24)' }}
+        animate={{ fill: on ? 'rgba(48,209,88,1)' : 'rgba(48,209,88,0)', stroke: on ? 'rgba(48,209,88,1)' : 'rgba(235,235,245,0.34)' }}
         transition={{ duration: 0.2 }}
       />
       <motion.path
         d="M8.6 14.6l3.6 3.5 7.3-7.8"
         fill="none"
-        stroke="#fff"
+        stroke="#000"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -113,10 +121,11 @@ function PrioritySlot({ index, date, row, onGoal }: { index: number; date: strin
   }
 
   const placeholders = [
-    t('Najważniejsza rzecz dziś', 'The most important thing today'),
-    t('Druga', 'Second'),
-    t('Trzecia', 'Third'),
+    t('Coś, czego nie wolno pominąć', "Something you can't skip"),
+    t('Nauka, umiejętność albo praca', 'Study, a skill or work'),
+    t('Zdrowie, relacje albo porządek', 'Health, people or upkeep'),
   ]
+  const kind = KINDS[index]
 
   return (
     <li className="pl-prio">
@@ -124,13 +133,14 @@ function PrioritySlot({ index, date, row, onGoal }: { index: number; date: strin
         className="pl-check"
         role="checkbox"
         aria-checked={done}
-        aria-label={t(`Zrobione: priorytet ${index + 1}`, `Done: priority ${index + 1}`)}
+        aria-label={t(`Zrobione: ${kind.pl}`, `Done: ${kind.en}`)}
         disabled={!row || !row.text.trim()}
         onClick={toggle}
       >
         <CheckMark on={done} />
       </button>
       <div className="pl-prio__main">
+        <span className="pl-prio__kind" style={{ color: kind.color }}>{t(kind.pl, kind.en)}</span>
         {done && !editing ? (
           <button className="pl-prio__text" onClick={() => setEditing(true)} aria-label={t('Edytuj priorytet', 'Edit priority')}>
             {row!.text}
@@ -144,7 +154,7 @@ function PrioritySlot({ index, date, row, onGoal }: { index: number; date: strin
             placeholder={placeholders[index]}
             maxLength={140}
             enterKeyHint="done"
-            aria-label={t(`Priorytet ${index + 1}`, `Priority ${index + 1}`)}
+            aria-label={t(kind.pl, kind.en)}
             onChange={(e) => setDraft(e.target.value)}
             onFocus={() => setEditing(true)}
             onBlur={() => {
